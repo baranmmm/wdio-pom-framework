@@ -1,0 +1,7 @@
+node_modules/
+reports/
+.env
+apps/*.apk
+apps/*.app
+apps/*.zip
+.DS_Store

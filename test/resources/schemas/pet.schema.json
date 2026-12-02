@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pet",
+  "description": "Pet body returned by the Petstore /pet endpoints, as defined in the Swagger 2.0 spec.",
+  "type": "object",
+  "required": ["id", "name", "photoUrls"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "integer" },
+    "category": { "$ref": "#/definitions/namedEntity" },
+    "name": { "type": "string" },
+    "photoUrls": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/namedEntity" }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["available", "pending", "sold"]
+    }
+  },
+  "definitions": {
+    "namedEntity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string" }
+      }
+    }
+  }
+}
